@@ -1,0 +1,22 @@
+version: '3'
+
+services:
+  splunk:
+    image: splunk/splunk:latest
+    container_name: splunk
+    platform: linux/amd64   # Force the amd64 (x86_64) architecture
+    environment:
+      - SPLUNK_START_ARGS=--accept-license
+      - SPLUNK_PASSWORD=password
+      - SPLUNK_HEC_TOKEN=hec-token
+      - SPLUNK_ENABLE_HEC=true
+      - SPLUNK_HEC_PORT=8088
+    ports:
+      - "8000:8000"   # Splunk web interface
+      - "8088:8088"   # HEC for receiving logs
+    volumes:
+      - splunk-data:/opt/splunk/var
+
+volumes:
+  splunk-data:
+    driver: local
